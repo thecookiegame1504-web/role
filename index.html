@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Карты ролей - HR: Высшая Лига</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --gold: #d4af37;
+            --red: #e11d48;
+            --blue: #2563eb;
+            --green: #16a34a;
+            --card-width: 300px;
+            --card-height: 450px;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px;
+            color: white;
+        }
+
+        /* Общие стили карты */
+        .card {
+            width: var(--card-width);
+            height: var(--card-height);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e293b 0%, #020617 100%);
+            border: 2px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);
+        }
+
+        /* Золотая рамка для всех карт (эффект фольги) */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--gold);
+            pointer-events: none;
+            opacity: 0.5;
+            border-radius: 10px;
+        }
+
+        /* Шапка карты */
+        .card-header {
+            padding: 25px 20px 15px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .role-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .role-name {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        /* Цитата/Девиз */
+        .motto {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.85rem;
+            padding: 0 25px;
+            text-align: center;
+            margin-top: 10px;
+            color: #cbd5e1;
+            min-height: 40px;
+        }
+
+        /* Основной контент */
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            z-index: 2;
+        }
+
+        /* Блок Усиление */
+        .boost-section {
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid white;
+            padding: 12px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .boost-label {
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .boost-text {
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        /* Блок Совет */
+        .tip-section {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: auto;
+        }
+
+        .tip-icon { color: var(--gold); font-size: 1.2rem; }
+        .tip-text { font-size: 0.8rem; line-height: 1.4; color: #94a3b8; }
+
+        /* Вариации цветов */
+        .card.recruiter { border-top: 8px solid var(--red); }
+        .card.recruiter .role-name { color: var(--red); }
+        .card.recruiter .boost-section { border-color: var(--red); }
+
+        .card.hrbp { border-top: 8px solid var(--blue); }
+        .card.hrbp .role-name { color: var(--blue); }
+        .card.hrbp .boost-section { border-color: var(--blue); }
+
+        .card.ld { border-top: 8px solid var(--green); }
+        .card.ld .role-name { color: var(--green); }
+        .card.ld .boost-section { border-color: var(--green); }
+
+        .card.cb { border-top: 8px solid var(--gold); }
+        .card.cb .role-name { color: var(--gold); }
+        .card.cb .boost-section { border-color: var(--gold); }
+
+        /* Рубашка карты */
+        .card.back {
+            background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--gold);
+        }
+
+        .back-logo {
+            text-align: center;
+            border: 2px solid var(--gold);
+            padding: 20px;
+            width: 70%;
+        }
+
+        .back-logo h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .back-logo p {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card recruiter">
+        <div class="card-header">
+            <span class="role-icon">🔍</span>
+            <h2 class="role-name">Рекрутер</h2>
+            <div class="motto">"Люди — это главная ценность, и я знаю, где их найти"</div>
+        </div>
+        <div class="card-body">
+            <div class="boost-section">
+                <span class="boost-label">Усиление:</span>
+                <span class="boost-text">Красные карты (Найм) дают +50% к эффективности или снижают стоимость на 1 жетон.</span>
+            </div>
+            <div class="tip-section">
+                <span class="tip-icon">💡</span>
+                <p class="tip-text">Ищи таланты там, где другие не смотрят. Твоя сила в скорости закрытия вакансий.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card hrbp">
+        <div class="card-header">
+            <span class="role-icon">🤝</span>
+            <h2 class="role-name">HR Business Partner</h2>
+            <div class="motto">"Связующее звено между стратегией бизнеса и людьми"</div>
+        </div>
+        <div class="card-body">
+            <div class="boost-section">
+                <span class="boost-label">Усиление:</span>
+                <span class="boost-text">Синие карты (Стратегия) позволяют перебросить кубик при решении сложных задач.</span>
+            </div>
+            <div class="tip-section">
+                <span class="tip-icon">💡</span>
+                <p class="tip-text">Держи фокус на целях бизнеса. Твоя задача — сделать так, чтобы HR-инструменты работали на прибыль.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card ld">
+        <div class="card-header">
+            <span class="role-icon">🎓</span>
+            <h2 class="role-name">L&D Менеджер</h2>
+            <div class="motto">"Развитие сотрудников — это вклад в будущее компании"</div>
+        </div>
+        <div class="card-body">
+            <div class="boost-section">
+                <span class="boost-label">Усиление:</span>
+                <span class="boost-text">Зеленые карты (Обучение) навсегда повышают уровень репутации за каждое использование.</span>
+            </div>
+            <div class="tip-section">
+                <span class="tip-icon">💡</span>
+                <p class="tip-text">Не бойся тратить бюджет на тренинги. Обученный сотрудник решает задачи в два раза быстрее.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card cb">
+        <div class="card-header">
+            <span class="role-icon">💰</span>
+            <h2 class="role-name">C&B Специалист</h2>
+            <div class="motto">"Эффективность должна быть измерима и вознаграждена"</div>
+        </div>
+        <div class="card-body">
+            <div class="boost-section">
+                <span class="boost-label">Усиление:</span>
+                <span class="boost-text">Золотые карты (Бюджет) позволяют получать кэшбэк 20% при покупке новых карт.</span>
+            </div>
+            <div class="tip-section">
+                <span class="tip-icon">💡</span>
+                <p class="tip-text">Считай каждую копейку. Правильная система мотивации удержит лучших без лишних затрат.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card back">
+        <div class="back-logo">
+            <h1>HR</h1>
+            <p>Высшая Лига</p>
+            <div style="margin-top: 15px; color: var(--gold); opacity: 0.6;">
+                <span>✦ ✦ ✦ ✦</span>
+            </div>
+        </div>
+        <p style="position: absolute; bottom: 30px; font-size: 0.5rem; opacity: 0.4; letter-spacing: 2px;">КАРТА РОЛИ</p>
+    </div>
+
+</body>
+</html>
